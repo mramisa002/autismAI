@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroSupport AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="onboarding" class="modal">
+  <div class="modal-box">
+    <h2>Let's set up your space 🌿</h2>
+    <p class="modal-sub">Just a name so we know who's here — nothing else is required.</p>
+    <label for="onboard-name">Your name</label>
+    <input id="onboard-name" type="text" placeholder="e.g. Rafi">
+    <label for="onboard-focus">What kind of support are you looking for?</label>
+    <select id="onboard-focus">
+      <option value="autism">Autism</option>
+      <option value="adhd">ADHD</option>
+      <option value="anxiety">Anxiety</option>
+      <option value="learning_disability">Learning disability</option>
+      <option value="general">General support</option>
+    </select>
+    <button onclick="createPatient()">Start</button>
+  </div>
+</div>
+
+<header class="app-header">
+  <h1>🌿 NeuroSupport AI</h1>
+  <p class="tagline">A calm, steady space for autism, ADHD, anxiety &amp; learning support</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="dashboard">🏠 Home</button>
+  <button class="tab-btn" data-tab="checkin">💭 Check-in</button>
+  <button class="tab-btn" data-tab="coach">📝 Task Coach</button>
+  <button class="tab-btn" data-tab="emotion">😊 Emotion Game</button>
+  <button class="tab-btn" data-tab="focus">⏱️ Focus Timer</button>
+  <button class="tab-btn" data-tab="story">📖 Social Story</button>
+  <button class="tab-btn" data-tab="progress">🏆 Progress</button>
+</nav>
+
+<main>
+
+  <section id="dashboard" class="tab-panel">
+    <h2>Welcome back, <span id="patient-name">friend</span> 👋</h2>
+    <div id="dashboard-cards"></div>
+    <div class="quick-links">
+      <p>Where would you like to start today?</p>
+    </div>
+  </section>
+
+  <section id="checkin" class="tab-panel hidden">
+    <h2>How are you feeling right now?</h2>
+    <label for="mood-select">Mood</label>
+    <select id="mood-select">
+      <option>Happy</option>
+      <option>Calm</option>
+      <option>Anxious</option>
+      <option>Overwhelmed</option>
+      <option>Sad</option>
+      <option>Frustrated</option>
+    </select>
+
+    <label for="anxiety-slider">Anxiety level: <span id="anxiety-value">5</span>/10</label>
+    <input type="range" min="1" max="10" value="5" id="anxiety-slider">
+
+    <label class="checkbox-label">
+      <input type="checkbox" id="sensory-checkbox">
+      Sounds or lights feel like too much right now
+    </label>
+
+    <button onclick="submitCheckin()">Check in</button>
+
+    <div id="checkin-result" class="result-box hidden"></div>
+
+    <div id="breathing-exercise" class="breathing-box hidden">
+      <div class="breathing-circle"></div>
+      <p class="breathing-label">Breathe in&nbsp;&middot;&nbsp;hold&nbsp;&middot;&nbsp;breathe out</p>
+    </div>
+  </section>
+
+  <section id="coach" class="tab-panel hidden">
+    <h2>Let's break a task into small steps</h2>
+    <label for="task-input">What do you need to do?</label>
+    <input id="task-input" type="text" placeholder="e.g. clean my room, finish homework">
+    <button onclick="getCoaching()">Help me start</button>
+    <div id="coach-result" class="result-box hidden"></div>
+  </section>
+
+  <section id="emotion" class="tab-panel hidden">
+    <h2>What emotion is this?</h2>
+    <div class="emoji-display" id="emoji-display">😊</div>
+    <div class="options-grid" id="emotion-options"></div>
+    <p id="emotion-feedback" class="feedback-text"></p>
+    <button onclick="loadEmotionQuestion()">Next question</button>
+  </section>
+
+  <section id="focus" class="tab-panel hidden">
+    <h2>Focus Timer</h2>
+    <p class="section-hint">Pick one short block. You only have to focus until the timer ends.</p>
+    <label for="focus-minutes">Minutes</label>
+    <input type="number" id="focus-minutes" value="10" min="1" max="60">
+    <button onclick="startFocus()">Start</button>
+    <div class="timer-display" id="timer-display">10:00</div>
+    <button onclick="stopFocus(true)" id="focus-complete-btn" class="secondary-btn hidden">I finished!</button>
+  </section>
+
+  <section id="story" class="tab-panel hidden">
+    <h2>Social Story Generator</h2>
+    <p class="section-hint">Tell me what's coming up, and I'll write a short story to help you feel ready.</p>
+    <label for="situation-input">What's the situation?</label>
+    <input id="situation-input" type="text" placeholder="e.g. going to the dentist">
+    <button onclick="getSocialStory()">Create my story</button>
+    <div id="story-result" class="result-box hidden"></div>
+  </section>
+
+  <section id="progress" class="tab-panel hidden">
+    <h2>Your Progress</h2>
+    <div id="progress-display"></div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>This is a supportive tool, not a diagnosis or a replacement for professional care.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
